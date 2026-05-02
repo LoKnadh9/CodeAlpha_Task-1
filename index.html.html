@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Modern Calculator</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;display:flex;justify-content:center;align-items:center;min-height:100vh;background:linear-gradient(135deg,#0f172a,#1e293b);font-family:Arial,sans-serif}
+.calc{width:340px;background:#111827;padding:20px;border-radius:24px;box-shadow:0 20px 40px rgba(0,0,0,.4)}
+#display{width:100%;height:70px;border:none;border-radius:16px;margin-bottom:16px;padding:10px 16px;font-size:2rem;text-align:right;background:#1f2937;color:#fff}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+button{height:60px;border:none;border-radius:16px;font-size:1.2rem;cursor:pointer;background:#374151;color:#fff;transition:.2s}
+button:hover{transform:translateY(-2px);background:#4b5563}
+.op{background:#f59e0b}
+.eq{background:#10b981}.span2{grid-column:span 2}</style>
+</head>
+<body>
+<div class="calc">
+<input id="display" readonly>
+<div class="grid">
+<button onclick="clr()">C</button><button onclick="delOne()">⌫</button><button class='op' onclick="add('/')">÷</button><button class='op' onclick="add('*')">×</button>
+<button onclick="add('7')">7</button><button onclick="add('8')">8</button><button onclick="add('9')">9</button><button class='op' onclick="add('-')">−</button>
+<button onclick="add('4')">4</button><button onclick="add('5')">5</button><button onclick="add('6')">6</button><button class='op' onclick="add('+')">+</button>
+<button onclick="add('1')">1</button><button onclick="add('2')">2</button><button onclick="add('3')">3</button><button class='eq' onclick="calc()">=</button>
+<button class='span2' onclick="add('0')">0</button><button onclick="add('.')">.</button><button onclick="add('%')">%</button>
+</div>
+</div>
+<script>
+const d=document.getElementById('display');
+function add(v){d.value+=v}
+function clr(){d.value=''}
+function delOne(){d.value=d.value.slice(0,-1)}
+function calc(){try{d.value=eval(d.value)}catch(e){d.value='Error'}}
+document.addEventListener('keydown',e=>{if('0123456789+-*/.%'.includes(e.key))add(e.key);if(e.key==='Enter')calc();if(e.key==='Backspace')delOne();if(e.key==='Escape')clr();});
+</script>
+</body>
+</html>
